@@ -1,0 +1,1 @@
+<a class="card portfolioCard" href="<?php the_permalink(); ?>"><?php the_post_thumbnail('medium_large',['loading'=>'lazy']); ?><div class="cardText"><small>Projeto Verus</small><h3><?php the_title(); ?></h3><span class="arrow">Ver detalhes e fotos →</span></div></a>

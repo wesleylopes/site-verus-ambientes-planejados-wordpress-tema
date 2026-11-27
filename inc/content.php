@@ -1,0 +1,14 @@
+<?php
+defined('ABSPATH') || exit;
+function verus_types(){
+ foreach([['verus_projeto','Projeto','Projetos','projetos','dashicons-portfolio'],['verus_artigo','Inspiração','Inspirações','inspiracao','dashicons-welcome-write-blog'],['verus_banner','Banner','Banners','banners','dashicons-images-alt2']] as [$key,$one,$many,$slug,$icon]){
+ $public=$key!=='verus_banner';
+ register_post_type($key,['labels'=>['name'=>$many,'singular_name'=>$one,'add_new_item'=>'Adicionar: '.$one,'edit_item'=>'Editar: '.$one],'public'=>$public,'show_ui'=>true,'show_in_rest'=>true,'menu_icon'=>$icon,'has_archive'=>$public?$slug:false,'rewrite'=>$public?['slug'=>$slug,'with_front'=>false]:false,'supports'=>['title','editor','excerpt','thumbnail','page-attributes','revisions'],'taxonomies'=>$key==='verus_artigo'?['category','post_tag']:[]]);
+ }}
+add_action('init','verus_types');
+add_action('init',function(){if(get_option('verus_routes_schema')!=='2'){flush_rewrite_rules(false);update_option('verus_routes_schema','2');}},99);
+add_action('after_switch_theme',function(){flush_rewrite_rules(false);});
+add_action('pre_get_posts',function($q){if(!is_admin()&&$q->is_main_query()&&$q->is_post_type_archive('verus_projeto')){$q->set('posts_per_page',6);$q->set('orderby',['menu_order'=>'ASC','date'=>'DESC','ID'=>'DESC']);}});
+function verus_meta_fields($t){return $t==='verus_projeto'?['cliente'=>'Cliente (opcional)','detalhes'=>'Detalhamentos — um por linha']:['rotulo'=>'Chamada acima do título','botao'=>'Texto do botão','destino'=>'Link do botão (URL completa ou #projetos)'];}
+add_action('add_meta_boxes',function(){foreach(['verus_banner'] as $t)add_meta_box('verus-dados','Ficha de publicação',function($post){wp_nonce_field('verus_ficha','verus_nonce');foreach(verus_meta_fields($post->post_type) as $k=>$label){$v=get_post_meta($post->ID,'_verus_'.$k,true);echo '<p><label>'.esc_html($label).'<br><textarea class="widefat" rows="'.($k==='detalhes'?4:1).'" name="verus_'.esc_attr($k).'">'.esc_textarea($v).'</textarea></label></p>';}echo $post->post_type==='verus_projeto'?'<p>Use Imagem destacada para a capa. Adicione um bloco Galeria no conteúdo para selecionar e reordenar fotos.</p>':'<p>Use Imagem destacada para a foto, Resumo para a descrição e Ordem para ordenar os banners. Rascunhos não aparecem na home.</p>';},$t);});
+add_action('save_post',function($id){$t=get_post_type($id);if(!in_array($t,['verus_projeto','verus_banner'],true)||empty($_POST['verus_nonce'])||!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['verus_nonce'])),'verus_ficha')||wp_is_post_revision($id)||wp_is_post_autosave($id)||!current_user_can('edit_post',$id))return;foreach(verus_meta_fields($t) as $k=>$unused){if(!isset($_POST['verus_'.$k])||!is_string($_POST['verus_'.$k]))continue;$v=wp_unslash($_POST['verus_'.$k]);update_post_meta($id,'_verus_'.$k,$k==='destino'?esc_url_raw($v):sanitize_textarea_field($v));}});

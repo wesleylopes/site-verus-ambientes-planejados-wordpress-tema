@@ -1,0 +1,1 @@
+<?php get_header(); ?><main id="conteudo"><section class="subhero"><div class="wrap"><span class="eyebrow">Página não encontrada</span><h1>Vamos encontrar o caminho.</h1><p>O endereço pode ter mudado. Volte ao início ou fale com a equipe Verus.</p><a class="btn" href="<?php echo esc_url(home_url('/')); ?>">Voltar ao início →</a></div></section></main><?php get_footer(); ?>

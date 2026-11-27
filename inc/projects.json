@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Cozinha planejada com nichos iluminados",
+    "images": [
+      "projeto-cozinha-nichos-01.jpg",
+      "projeto-cozinha-nichos-02.jpg"
+    ],
+    "description": "Cozinha planejada com armários claros, elementos amadeirados, nichos abertos com iluminação e bancada escura. As duas fotos mostram ângulos do conjunto.",
+    "details": [
+      "Ambiente: cozinha",
+      "Composição: armários planejados claros e amadeirados",
+      "Detalhes visíveis: nichos abertos e iluminação integrada"
+    ]
+  },
+  {
+    "title": "Cozinha planejada com ilha central",
+    "images": [
+      "projeto-cozinha-ilha-01.jpg",
+      "projeto-cozinha-ilha-02.jpg"
+    ],
+    "description": "Cozinha em composição com ilha de apoio, armários em tom cinza, bancada de trabalho e torre para eletrodomésticos.",
+    "details": [
+      "Ambiente: cozinha",
+      "Composição: ilha de apoio e marcenaria planejada",
+      "Detalhes visíveis: torre de eletros e armários cinza"
+    ]
+  },
+  {
+    "title": "Quarto com mobiliário planejado",
+    "images": [
+      "projeto-quarto-planejado.jpg"
+    ],
+    "description": "Quarto com mobiliário sob medida integrado ao espaço, soluções de armazenamento e acabamento em tons neutros.",
+    "details": [
+      "Ambiente: quarto",
+      "Composição: mobiliário planejado integrado",
+      "Paleta observada: tons neutros"
+    ]
+  },
+  {
+    "title": "Closet com portas de vidro e perfis pretos",
+    "images": [
+      "projeto-closet-vidro.jpg"
+    ],
+    "description": "Closet com estrutura de perfis escuros, portas de vidro e iluminação integrada, valorizando a organização e a visualização das peças.",
+    "details": [
+      "Ambiente: closet",
+      "Detalhes visíveis: perfis escuros e portas de vidro",
+      "Iluminação: integrada ao mobiliário"
+    ]
+  },
+  {
+    "title": "Armário planejado para home office",
+    "images": [
+      "projeto-home-office.jpg"
+    ],
+    "description": "Estação de trabalho planejada junto à janela, com bancada, gaveteiro e armários superiores para aproveitar o espaço.",
+    "details": [
+      "Ambiente: escritório residencial",
+      "Composição: bancada, gaveteiro e armários superiores",
+      "Implantação: aproveitamento da parede junto à janela"
+    ]
+  },
+  {
+    "title": "Closet branco com armários em U",
+    "images": [
+      "projeto-closet-branco.jpg"
+    ],
+    "description": "Closet planejado em formato de U, com prateleiras, nichos, gavetas e áreas de cabideiro distribuídas pelas paredes.",
+    "details": [
+      "Ambiente: closet",
+      "Composição: armários planejados em U",
+      "Detalhes visíveis: nichos, prateleiras e gaveteiro"
+    ]
+  }
+]
